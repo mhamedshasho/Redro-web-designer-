@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import AnimationStudio from "./AnimationStudio";
 
 export type ProjectFile = { path: string; content: string; kind: "html" | "css" | "js" | "asset" };
 type SelectedElement = { id: string; tag: string; text: string; color: string; background: string; fontSize: string; width: string; height: string };
@@ -74,7 +75,7 @@ function buildPreview(files: ProjectFile[], htmlPath: string): string {
 export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFiles: ProjectFile[]; onClose: () => void }) {
   const [files, setFiles] = useState(initialFiles);
   const [activePath, setActivePath] = useState(initialFiles.find((file) => file.kind === "html")?.path ?? initialFiles[0]?.path ?? "");
-  const [view, setView] = useState<"code" | "visual" | "preview">("visual");
+  const [view, setView] = useState<"code" | "visual" | "preview" | "animations">("visual");
   const [minimized, setMinimized] = useState(false);
   const [selected, setSelected] = useState<SelectedElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -111,6 +112,15 @@ export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFi
   }, [view, preview, minimized]);
 
   const updateActive = (content: string) => setFiles((current) => current.map((file) => file.path === activePath ? { ...file, content } : file));
+  const insertCss = (snippet: string) => {
+    setFiles((current) => {
+      const index = current.findIndex((file) => file.kind === "css");
+      if (index < 0) return [...current, { path: "styles/animations.css", kind: "css", content: snippet }];
+      return current.map((file, fileIndex) => fileIndex === index
+        ? { ...file, content: `${file.content.trimEnd()}\\n\\n${snippet}\\n` }
+        : file);
+    });
+  };
   const updateElement = (property: string, value: string) => iframeRef.current?.contentWindow?.postMessage({ source: "redro-parent-editor", type: "update", payload: { property, value } }, "*");
   const downloadFile = async (file: ProjectFile) => {
     const blob = file.kind === "asset" && file.content.startsWith("data:")
@@ -133,7 +143,7 @@ export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFi
         <div className="project-studio-actions">
           <button type="button" onClick={() => setView("visual")} className={view === "visual" ? "active" : ""}>Visual edit</button>
           <button type="button" onClick={() => setView("code")} className={view === "code" ? "active" : ""}>Code editor</button>
-          <button type="button" onClick={() => setView("preview")} className={view === "preview" ? "active" : ""}>Preview</button>
+          <button type="button" onClick={() => setView("preview")} className={view === "preview" ? "active" : ""}>Preview</button>\n          <button type="button" onClick={() => setView("animations")} className={view === "animations" ? "active" : ""}>Animations</button>
           <button type="button" onClick={() => setMinimized(true)}>Minimize</button>
           <button type="button" onClick={() => { if (!dirty || window.confirm("Close without saving your edits?")) onClose(); }}>Close</button>
         </div>
@@ -150,7 +160,7 @@ export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFi
           {view === "code" ? <>
             <div className="project-editor-heading"><span>{activePath || "Select a file"}</span>{activeFile && <button type="button" onClick={() => downloadFile(activeFile)}>Download file</button>}</div>
             {activeFile && activeFile.kind !== "asset" ? <textarea className="project-code-editor" spellCheck={false} value={activeFile.content} onChange={(event) => updateActive(event.target.value)} aria-label={`Edit ${activePath}`} /> : <div className="project-asset-message">Supporting assets remain listed and preserved. Text editing is available for HTML, CSS and JavaScript files.</div>}
-          </> : <>
+          </> : view === "animations" ? <AnimationStudio onInsert={insertCss} /> : <>
             <div className="project-editor-heading"><span>{view === "visual" ? "Select an element in the page to edit its appearance" : "Visitor preview"}</span></div>
             <iframe ref={iframeRef} className="project-live-preview" title="Website visual editor preview" sandbox="allow-scripts allow-forms allow-modals" srcDoc={preview} />
           </>}
@@ -171,7 +181,7 @@ export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFi
         </aside>}
       </div>
       <footer className="project-studio-footer">
-        <span>{view === "visual" ? "Visual selection is active. Switch to Preview to test links and page behavior." : "Your current Redro design project is kept separately from this imported project."}</span>
+        <span>{view === "visual" ? "Visual selection is active. Switch to Preview to test links and page behavior." : view === "animations" ? "Generated CSS is added to this imported project and included in its live preview." : "Your current Redro design project is kept separately from this imported project."}</span>
         <div>{files.map((file) => <button key={file.path} type="button" onClick={() => downloadFile(file)}>Save {file.path.split("/").pop()}</button>)}</div>
       </footer>
     </section>
