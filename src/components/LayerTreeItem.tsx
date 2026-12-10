@@ -3,7 +3,7 @@ import { useEditorStore } from "../store/editor-store";
 import type { DocumentNode } from "../model/document";
 import { getNodeLabel } from "../model/node-utils";
 
-function LayerTreeItem({ node, depth = 0 }: { node: DocumentNode; depth?: number }) {
+export default function LayerTreeItem({ node, depth = 0 }: { node: DocumentNode; depth?: number }) {
   const [expanded, setExpanded] = useState(true);
   const selectedNodeIds = useEditorStore((state) => state.selectedNodeIds);
   const selected = selectedNodeIds.includes(node.id);
