@@ -113,7 +113,15 @@ export default function GrapesStudio({ onOpenLegacy }: Props) {
     if (savedProject) {
       try { editor.loadProjectData(JSON.parse(savedProject)); } catch { localStorage.removeItem("redro-grapes-project-v1"); }
     }
-    editor.on("update", () => setSaved(false));
+    let autosaveTimer: number | undefined;
+    editor.on("update", () => {
+      setSaved(false);
+      window.clearTimeout(autosaveTimer);
+      autosaveTimer = window.setTimeout(() => {
+        localStorage.setItem("redro-grapes-project-v1", JSON.stringify(editor.getProjectData()));
+        setSaved(true);
+      }, 900);
+    });
     editor.on("component:selected", () => setNotice("Element selected"));
     editor.on("component:deselected", () => setNotice("Ready to design"));
     editor.on("storage:store", () => setSaved(true));
@@ -136,7 +144,7 @@ export default function GrapesStudio({ onOpenLegacy }: Props) {
       document.getElementById("redro-layers")?.replaceChildren(layersEl);
       document.getElementById("redro-styles")?.replaceChildren(stylesEl);
     }, 0);
-    return () => { window.clearTimeout(timer); editor.destroy(); editorRef.current = null; };
+    return () => { window.clearTimeout(timer); window.clearTimeout(autosaveTimer); editor.destroy(); editorRef.current = null; };
   }, []);
 
   const save = () => {
