@@ -6,7 +6,6 @@ import { exportWebsiteHtml } from "./export/site-export";
 import ProjectCodeStudio from "./components/ProjectCodeStudio";
 import type { ProjectFile } from "./components/project-types";
 import CanvasNode from "./components/CanvasNode";
-import LayerTreeItem from "./components/LayerTreeItem";
 import InspectorPanel from "./components/InspectorPanel";
 
 function isWebsiteProject(value: unknown): value is WebsiteProject {
