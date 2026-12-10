@@ -4,8 +4,10 @@ import { useEditorStore } from "./editor-store";
 
 describe("editor store", () => {
   beforeEach(() => {
+    const project = createProject("Editor test");
     useEditorStore.setState({
-      project: createProject("Editor test"),
+      project,
+      activePageId: project.pages[0]!.id,
       selectedNodeIds: [],
       historyPast: [],
       historyFuture: [],
