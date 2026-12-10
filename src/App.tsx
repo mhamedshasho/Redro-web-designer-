@@ -1,6 +1,5 @@
 import { useRef, useState, type DragEvent } from "react";
 import { useEditorStore } from "./store/editor-store";
-import type { DocumentNode } from "./model/document";
 import { collectImageNodes, findNodeById, isWebsiteProject } from "./model/project-utils";
 import { useProjectPersistence } from "./app/useProjectPersistence";
 import { useEditorKeyboardShortcuts } from "./app/useEditorKeyboardShortcuts";
