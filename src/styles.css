@@ -653,3 +653,4 @@ button { cursor: pointer; }
   .canvas-empty { padding: 22px 14px; }
   .canvas-empty h1 { font-size: 21px; }
 }
+.node-content[contenteditable="true"] { min-height: 1em; outline: 1px solid #ef3340; outline-offset: 3px; border-radius: 2px; cursor: text; user-select: text; white-space: pre-wrap; }
