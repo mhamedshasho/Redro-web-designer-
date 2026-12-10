@@ -1,6 +1,6 @@
 import type { DocumentNode, WebsiteProject } from "./document";
 
-function isWebsiteProject(value: unknown): value is WebsiteProject {
+export function isWebsiteProject(value: unknown): value is WebsiteProject {
   if (!value || typeof value !== "object") return false;
   const project = value as Partial<WebsiteProject>;
   return typeof project.id === "string"
@@ -11,7 +11,7 @@ function isWebsiteProject(value: unknown): value is WebsiteProject {
     && project.pages.every((page) => page && typeof page.id === "string" && Array.isArray(page.nodes));
 }
 
-function findNodeById(nodes: DocumentNode[], id: string): DocumentNode | undefined {
+export function findNodeById(nodes: DocumentNode[], id: string): DocumentNode | undefined {
   for (const node of nodes) {
     if (node.id === id) return node;
     const nested = findNodeById(node.children, id);
@@ -20,7 +20,7 @@ function findNodeById(nodes: DocumentNode[], id: string): DocumentNode | undefin
   return undefined;
 }
 
-function collectImageNodes(nodes: DocumentNode[]): DocumentNode[] {
+export function collectImageNodes(nodes: DocumentNode[]): DocumentNode[] {
   return nodes.flatMap((node) => [
     ...(node.type === "image" ? [node] : []),
     ...collectImageNodes(node.children),
