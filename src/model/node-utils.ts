@@ -1,6 +1,6 @@
 import type { DocumentNode } from "./document";
 
-const shapeClipPaths: Record<NonNullable<DocumentNode["layout"]["shapeKind"]>, string | undefined> = {
+export const shapeClipPaths: Record<NonNullable<DocumentNode["layout"]["shapeKind"]>, string | undefined> = {
   rectangle: undefined,
   ellipse: undefined,
   triangle: "polygon(50% 0%, 100% 100%, 0% 100%)",
@@ -11,7 +11,7 @@ const shapeClipPaths: Record<NonNullable<DocumentNode["layout"]["shapeKind"]>, s
   arrow: "polygon(0% 35%, 68% 35%, 68% 5%, 100% 50%, 68% 95%, 68% 65%, 0% 65%)",
 };
 
-function getNodeLabel(node: DocumentNode): string {
+export function getNodeLabel(node: DocumentNode): string {
   if (node.type !== "shape") return node.name;
   const labels: Record<NonNullable<DocumentNode["layout"]["shapeKind"]>, string> = {
     rectangle: "Rectangle",
