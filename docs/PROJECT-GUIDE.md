@@ -29,7 +29,13 @@ The visual editor and the imported-project workspace are separate workflows. Cha
 | `src/store/editor-store.ts` | Zustand state, editing actions, selection, history, and document mutations |
 | `src/storage/project-storage.ts` | IndexedDB persistence |
 | `src/export/site-export.ts` | Website HTML generation |
-| `src/components/ProjectCodeStudio.tsx` | Imported HTML project workspace, source editor, visual edit, preview, and downloads |
+| `src/components/ProjectCodeStudio.tsx` | Imported HTML project workspace orchestration |
+| `src/components/CodeEditor.tsx` | Text source editor with line numbers, indentation, and save shortcut |
+| `src/components/project-preview.ts` | Builds the isolated imported-project preview |
+| `src/components/project-types.ts` | Shared types for imported project files and selected elements |
+| `src/components/CanvasNode.tsx` | Canvas node rendering and pointer interactions |
+| `src/components/LayerTreeItem.tsx` | Recursive layer tree row and layer actions |
+| `src/model/node-utils.ts` | Shared shape and node label utilities |
 | `src/components/AnimationStudio.tsx` | Animation presets, live preview, generated CSS, and reusable snippets |
 | `src/ErrorBoundary.tsx` | React rendering failure recovery |
 | `src/model/document.test.ts` | Document model tests |
@@ -57,12 +63,12 @@ The visual editor and the imported-project workspace are separate workflows. Cha
 1. Choose **Open HTML project**.
 2. Select the website's HTML, CSS, JavaScript, and asset files together.
 3. Use **Visual edit** to select visible elements and edit supported properties.
-4. Use **Code editor** to edit HTML, CSS, or JavaScript source.
+4. Use **Code editor** to edit HTML, CSS, or JavaScript source. The editor shows line numbers, supports Tab indentation, and saves the active file with Ctrl/⌘ + S.
 5. Use **Preview** to inspect the page.
 6. Use **Animations** to generate and insert CSS motion effects.
 7. Download the changed files from the workspace.
 
-The imported website workspace is currently separate from the native Redro design document. It does not yet convert every imported HTML element into native canvas nodes.
+The imported website workspace is currently separate from the native Redro design document. The in-app Code Editor edits the imported website files; it does not modify the running Redro application's own source files. Those source files are maintained in the GitHub repository and should be changed through focused commits and build checks. It does not yet convert every imported HTML element into native canvas nodes.
 
 ## 5. Local development
 
