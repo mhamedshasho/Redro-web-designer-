@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import "./animation-studio.css";
 
 type Preset = "fade-up" | "fade-in" | "slide-left" | "pop" | "pulse" | "float";
 
