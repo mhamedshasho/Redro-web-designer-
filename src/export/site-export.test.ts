@@ -16,7 +16,7 @@ describe("website HTML export", () => {
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
     expect(html).toContain("clip-path:polygon(");
-    expect(html).toContain("<title>Home</title>");
+    expect(html).toContain("<title>Redro Demo</title>");
   });
 
   it("does not export hidden elements or unsupported image sources", () => {
