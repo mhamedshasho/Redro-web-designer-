@@ -117,7 +117,7 @@ export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFi
       const index = current.findIndex((file) => file.kind === "css");
       if (index < 0) return [...current, { path: "styles/animations.css", kind: "css", content: snippet }];
       return current.map((file, fileIndex) => fileIndex === index
-        ? { ...file, content: `${file.content.trimEnd()}\\n\\n${snippet}\\n` }
+        ? { ...file, content: `${file.content.trimEnd()}\n\n${snippet}\n` }
         : file);
     });
   };
