@@ -67,7 +67,18 @@ function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node:
   const commitHistory = useEditorStore((state) => state.commitHistory);
   const selected = selectedNodeIds.includes(node.id);
   const [editingText, setEditingText] = useState(false);
+  const textEditorRef = useRef<HTMLSpanElement | null>(null);
   const effectiveLocked = inheritedLocked || node.locked;
+
+  useEffect(() => {
+    if (!editingText || !textEditorRef.current) return;
+    textEditorRef.current.focus();
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(textEditorRef.current);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }, [editingText]);
   const dragRef = useRef<{ x: number; y: number; committed: boolean } | null>(null);
   const resizeRef = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
   const rotateRef = useRef<{ centerX: number; centerY: number; startAngle: number; rotation: number } | null>(null);
@@ -208,7 +219,7 @@ function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node:
       aria-label={getNodeLabel(node)}
       aria-pressed={selected}
     >
-      {node.type === "shape" ? <div className="shape-visual" style={{ background: node.style.backgroundColor, borderRadius: node.layout.shapeKind === "ellipse" ? "50%" : node.style.borderRadius, clipPath: shapeClipPaths[node.layout.shapeKind ?? "rectangle"] }} /> : node.type === "image" ? <img className="node-image" src={node.text} alt={node.name} draggable={false} style={{ objectFit: node.layout.imageFit ?? "contain", objectPosition: `${node.layout.imagePositionX ?? 50}% ${node.layout.imagePositionY ?? 50}%`, borderRadius: node.style.borderRadius }} /> : node.type !== "container" && <span className="node-content" contentEditable={node.type === "text" && editingText} suppressContentEditableWarning onBlur={(event) => { const nextText = event.currentTarget.innerText; if (nextText !== node.text) updateNodeText(node.id, nextText); setEditingText(false); }} onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.currentTarget.innerText = node.text; event.currentTarget.blur(); } else if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.blur(); } }}>{node.text}</span>}
+      {node.type === "shape" ? <div className="shape-visual" style={{ background: node.style.backgroundColor, borderRadius: node.layout.shapeKind === "ellipse" ? "50%" : node.style.borderRadius, clipPath: shapeClipPaths[node.layout.shapeKind ?? "rectangle"] }} /> : node.type === "image" ? <img className="node-image" src={node.text} alt={node.name} draggable={false} style={{ objectFit: node.layout.imageFit ?? "contain", objectPosition: `${node.layout.imagePositionX ?? 50}% ${node.layout.imagePositionY ?? 50}%`, borderRadius: node.style.borderRadius }} /> : node.type !== "container" && <span ref={textEditorRef} className="node-content" contentEditable={node.type === "text" && editingText} suppressContentEditableWarning onBlur={(event) => { const nextText = event.currentTarget.innerText; if (nextText !== node.text) updateNodeText(node.id, nextText); setEditingText(false); }} onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.currentTarget.innerText = node.text; event.currentTarget.blur(); } else if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.blur(); } }}>{node.text}</span>}
       {node.children.filter((child) => child.visible).map((child) => <CanvasNode key={child.id} node={child} zoom={zoom} layoutMode={node.layout.mode} inheritedLocked={effectiveLocked} />)}
       {selected && !effectiveLocked && (
         <>
