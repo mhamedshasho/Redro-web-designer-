@@ -41,6 +41,8 @@ The visual editor and the imported-project workspace are separate workflows. Sta
 | `src/app/useProjectPersistence.ts` | Startup initialization and debounced local autosave |
 | `src/app/useEditorKeyboardShortcuts.ts` | Undo, redo, duplicate, delete, and selection keyboard shortcuts |
 | `src/components/AnimationStudio.tsx` | Animation presets, live preview, generated CSS, and reusable snippets |
+| `src/components/animation-studio.css` | Animation Studio component styles |
+| `src/components/code-editor.css` | Dedicated code editor styles |
 | `src/ErrorBoundary.tsx` | React rendering failure recovery |
 | `src/model/document.test.ts` | Document model tests |
 | `src/store/editor-store.test.ts` | Editor state and action tests |
