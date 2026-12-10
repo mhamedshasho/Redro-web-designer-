@@ -40,6 +40,10 @@ export default function AnimationStudio({ onInsert }: { onInsert: (css: string) 
   animation: ${animationName} ${Math.max(100, Number(duration) || 700)}ms ${easing} ${Math.max(0, Number(delay) || 0)}ms ${iteration};
   animation-fill-mode: both;
   will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .redro-animate-${preset} { animation-duration: 0.01ms; animation-iteration-count: 1; }
 }`, [animationName, selected, preset, duration, delay, easing, iteration]);
 
   const copyCode = async (value: string) => {
