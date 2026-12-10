@@ -1,40 +1,14 @@
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent } from "react";
 import { useEditorStore } from "./store/editor-store";
-import { saveProject } from "./storage/project-storage";
-import type { DocumentNode, WebsiteProject } from "./model/document";
+import type { DocumentNode } from "./model/document";
+import { collectImageNodes, findNodeById, isWebsiteProject } from "./model/project-utils";
+import { useProjectPersistence } from "./app/useProjectPersistence";
+import { useEditorKeyboardShortcuts } from "./app/useEditorKeyboardShortcuts";
 import { exportWebsiteHtml } from "./export/site-export";
 import ProjectCodeStudio from "./components/ProjectCodeStudio";
 import type { ProjectFile } from "./components/project-types";
 import CanvasNode from "./components/CanvasNode";
 import InspectorPanel from "./components/InspectorPanel";
-
-function isWebsiteProject(value: unknown): value is WebsiteProject {
-  if (!value || typeof value !== "object") return false;
-  const project = value as Partial<WebsiteProject>;
-  return typeof project.id === "string"
-    && typeof project.name === "string"
-    && typeof project.schemaVersion === "number"
-    && Array.isArray(project.pages)
-    && project.pages.length > 0
-    && project.pages.every((page) => page && typeof page.id === "string" && Array.isArray(page.nodes));
-}
-
-function findNodeById(nodes: DocumentNode[], id: string): DocumentNode | undefined {
-  for (const node of nodes) {
-    if (node.id === id) return node;
-    const nested = findNodeById(node.children, id);
-    if (nested) return nested;
-  }
-  return undefined;
-}
-
-function collectImageNodes(nodes: DocumentNode[]): DocumentNode[] {
-  return nodes.flatMap((node) => [
-    ...(node.type === "image" ? [node] : []),
-    ...collectImageNodes(node.children),
-  ]);
-}
-
 
 
 export default function App() {
@@ -85,47 +59,9 @@ export default function App() {
   const selectedTargetContainer = selectedNodeIds.map((id) => findNodeById(nodes, id)).find((node) => node?.type === "container");
   const imageAssets = collectImageNodes(nodes);
 
-  useEffect(() => {
-    void initialize();
-  }, [initialize]);
+  useProjectPersistence(project, isReady, storageError, initialize);
 
-  useEffect(() => {
-    if (!isReady || storageError) return;
-    const timer = window.setTimeout(() => {
-      void saveProject(project).catch((error: unknown) => {
-        useEditorStore.setState({
-          storageError: error instanceof Error ? error.message : "Unable to save this project locally.",
-        });
-      });
-    }, 500);
-    return () => window.clearTimeout(timer);
-  }, [project, isReady, storageError]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const editing = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if (editing) return;
-      const command = event.ctrlKey || event.metaKey;
-      if (command && event.key.toLowerCase() === "z" && !event.shiftKey) {
-        event.preventDefault();
-        undo();
-      } else if (command && (event.key.toLowerCase() === "y" || (event.key.toLowerCase() === "z" && event.shiftKey))) {
-        event.preventDefault();
-        redo();
-      } else if (command && event.key.toLowerCase() === "d") {
-        event.preventDefault();
-        duplicateSelected();
-      } else if (event.key === "Delete" || event.key === "Backspace") {
-        event.preventDefault();
-        deleteSelected();
-      } else if (event.key === "Escape") {
-        useEditorStore.getState().selectNode(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [undo, redo, duplicateSelected, deleteSelected]);
+  useEditorKeyboardShortcuts();
 
   const handleToolDragStart = (event: DragEvent<HTMLButtonElement>, type: "text" | "shape" | "container") => {
     event.dataTransfer.setData("application/x-redro-element", type);
