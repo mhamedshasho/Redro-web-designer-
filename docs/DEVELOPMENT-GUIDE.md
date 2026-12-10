@@ -15,6 +15,8 @@ Recommended boundaries:
 - Recursive layers: `src/components/LayerTreeItem.tsx`
 - Inspector and property controls: `src/components/InspectorPanel.tsx`
 - Imported website source editing: `src/components/CodeEditor.tsx`
+- Animation Studio styling: `src/components/animation-studio.css`
+- Code editor styling: `src/components/code-editor.css`
 - Imported website preview generation: `src/components/project-preview.ts`
 - Shared imported project types: `src/components/project-types.ts`
 - Shared document node helpers: `src/model/node-utils.ts`
