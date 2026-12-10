@@ -23,8 +23,8 @@ function buildPreview(files: ProjectFile[], htmlPath: string): string {
     const pattern = new RegExp(`<script\\b(?=[^>]*src=["'](?:\\./)?(?:[^"']*/)?${escapeRegExp(name)}["'])[^>]*>\\s*</script>`, "gi");
     html = html.replace(pattern, "");
   }
-  const styleMarkup = styles.map((file) => `<style data-redro-file="${file.path}">\\n${file.content}\\n</style>`).join("\\n");
-  const scriptMarkup = scripts.map((file) => `<script data-redro-file="${file.path}">\\n${file.content}\\n</script>`).join("\\n");
+  const styleMarkup = styles.map((file) => `<style data-redro-file="${file.path}">\n${file.content}\n</style>`).join("\n");
+  const scriptMarkup = scripts.map((file) => `<script data-redro-file="${file.path}">\n${file.content}\n</script>`).join("\n");
   const editorScript = `<script id="redro-visual-editor">
   (() => {
     const originalMarkup = ${JSON.stringify(originalMarkup).replace(/</g, "\\u003c")};
@@ -51,7 +51,7 @@ function buildPreview(files: ProjectFile[], htmlPath: string): string {
     window.addEventListener("message", (event) => {
       const data = event.data;
       if (!data || data.source !== "redro-parent-editor") return;
-      if (data.type === "mode") visualMode = Boolean(data.enabled);\n      if (data.type === "export") {\n        const copy = document.documentElement.cloneNode(true);\n        copy.querySelectorAll("[data-redro-file], #redro-visual-editor, #redro-editor-marker, [data-redro-editor-selected], [data-redro-editor-id]").forEach((node) => {\n          if (node.tagName === "SCRIPT" || node.tagName === "STYLE") node.remove();\n          else { node.removeAttribute("data-redro-editor-selected"); node.removeAttribute("data-redro-editor-id"); }\n        });\n        const original = new DOMParser().parseFromString(originalMarkup, "text/html");\n        original.querySelectorAll(\x27link[rel="stylesheet"]\x27).forEach((node) => copy.querySelector("head")?.appendChild(node.cloneNode(true)));\n        original.querySelectorAll("script[src]").forEach((node) => copy.querySelector("body")?.appendChild(node.cloneNode(true)));\n        send("export", "<!doctype html>\\n" + copy.outerHTML);\n      }
+      if (data.type === "mode") visualMode = Boolean(data.enabled);\n      if (data.type === "export") {\n        const copy = document.documentElement.cloneNode(true);\n        copy.querySelectorAll("[data-redro-file], #redro-visual-editor, #redro-editor-marker, [data-redro-editor-selected], [data-redro-editor-id]").forEach((node) => {\n          if (node.tagName === "SCRIPT" || node.tagName === "STYLE") node.remove();\n          else { node.removeAttribute("data-redro-editor-selected"); node.removeAttribute("data-redro-editor-id"); }\n        });\n        const original = new DOMParser().parseFromString(originalMarkup, "text/html");\n        original.querySelectorAll(\x27link[rel="stylesheet"]\x27).forEach((node) => copy.querySelector("head")?.appendChild(node.cloneNode(true)));\n        original.querySelectorAll("script[src]").forEach((node) => copy.querySelector("body")?.appendChild(node.cloneNode(true)));\n        send("export", "<!doctype html>\n" + copy.outerHTML);\n      }
       if (data.type === "update" && selectedId) {
         const element = document.querySelector('[data-redro-editor-id="' + CSS.escape(selectedId) + '"]');
         if (!element) return;
@@ -67,8 +67,8 @@ function buildPreview(files: ProjectFile[], htmlPath: string): string {
     document.head.appendChild(marker);
   })();
   </script>`;
-  if (styleMarkup) html = html.includes("</head>") ? html.replace("</head>", `${styleMarkup}\\n</head>`) : `${styleMarkup}\\n${html}`;
-  if (scriptMarkup) html = html.includes("</body>") ? html.replace("</body>", `${scriptMarkup}\\n</body>`) : `${html}\\n${scriptMarkup}`;
+  if (styleMarkup) html = html.includes("</head>") ? html.replace("</head>", `${styleMarkup}\n</head>`) : `${styleMarkup}\n${html}`;
+  if (scriptMarkup) html = html.includes("</body>") ? html.replace("</body>", `${scriptMarkup}\n</body>`) : `${html}\n${scriptMarkup}`;
   return html.includes("</body>") ? html.replace("</body>", `${editorScript}</body>`) : html + editorScript;
 }
 
