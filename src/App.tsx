@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type PointerEvent } from "react";
 import { useEditorStore } from "./store/editor-store";
 import { saveProject } from "./storage/project-storage";
 import type { DocumentNode, WebsiteProject } from "./model/document";
@@ -365,6 +365,42 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [undo, redo, duplicateSelected, deleteSelected]);
 
+  const handleToolDragStart = (event: DragEvent<HTMLButtonElement>, type: "text" | "shape" | "container") => {
+    event.dataTransfer.setData("application/x-redro-element", type);
+    event.dataTransfer.effectAllowed = "copy";
+  };
+
+  const handleCanvasDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, (event.clientX - bounds.left) / zoom);
+    const y = Math.max(0, (event.clientY - bounds.top) / zoom);
+    const imageFile = Array.from(event.dataTransfer.files).find((file) => file.type.startsWith("image/"));
+    if (imageFile) {
+      if (imageFile.size > 8 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp", "image/gif"].includes(imageFile.type)) {
+        window.alert("Use a PNG, JPEG, WebP or GIF image up to 8 MB.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        useEditorStore.getState().selectNode(null);
+        addImage(String(reader.result), imageFile.name);
+        const id = useEditorStore.getState().selectedNodeIds[0];
+        if (id) updateNodeLayout(id, { x, y });
+      };
+      reader.readAsDataURL(imageFile);
+      return;
+    }
+    const type = event.dataTransfer.getData("application/x-redro-element");
+    if (type !== "text" && type !== "shape" && type !== "container") return;
+    useEditorStore.getState().selectNode(null);
+    if (type === "text") addText();
+    if (type === "shape") addShape();
+    if (type === "container") addContainer();
+    const id = useEditorStore.getState().selectedNodeIds[0];
+    if (id) updateNodeLayout(id, { x, y });
+  };
+
   if (!isReady) {
     return <div className="startup-screen">REDRO <span>WEB DESIGNER</span><p>Opening your workspace…</p></div>;
   }
@@ -474,9 +510,9 @@ export default function App() {
         <aside className="tool-rail" aria-label="Design tools">
           <div className="rail-section-label">ADD ELEMENT</div>
           <button className="tool-button active" type="button" aria-label="Select and move" title="Select and move"><span className="tool-symbol">↖</span><span className="tool-label">Select</span></button>
-          <button className="tool-button" type="button" onClick={addText} aria-label="Add text" title="Add a text element"><span className="tool-symbol">T</span><span className="tool-label">Text</span></button>
-          <button className="tool-button" type="button" onClick={addShape} aria-label="Add shape" title="Add a shape"><span className="tool-symbol">◇</span><span className="tool-label">Shape</span></button>
-          <button className="tool-button" type="button" onClick={addContainer} aria-label="Add section" title="Add a layout container"><span className="tool-symbol">▣</span><span className="tool-label">Section</span></button>
+          <button className="tool-button" type="button" draggable onDragStart={(event) => handleToolDragStart(event, "text")} onClick={addText} aria-label="Add text" title="Add a text element"><span className="tool-symbol">T</span><span className="tool-label">Text</span></button>
+          <button className="tool-button" type="button" draggable onDragStart={(event) => handleToolDragStart(event, "shape")} onClick={addShape} aria-label="Add shape" title="Add a shape"><span className="tool-symbol">◇</span><span className="tool-label">Shape</span></button>
+          <button className="tool-button" type="button" draggable onDragStart={(event) => handleToolDragStart(event, "container")} onClick={addContainer} aria-label="Add section" title="Add a layout container"><span className="tool-symbol">▣</span><span className="tool-label">Section</span></button>
           <button className="tool-button" type="button" onClick={() => { imageActionRef.current = "add"; replaceTargetRef.current = null; imageInputRef.current?.click(); }} aria-label="Add image" title="Add an image"><span className="tool-symbol">▧</span><span className="tool-label">Image</span></button>
           <div className="rail-divider" />
           <div className="rail-section-label">EDIT</div>
@@ -554,6 +590,13 @@ export default function App() {
                 justifyContent: pageLayout.justifyContent === "start" ? "flex-start" : pageLayout.justifyContent === "end" ? "flex-end" : pageLayout.justifyContent,
                 alignItems: pageLayout.alignItems === "start" ? "flex-start" : pageLayout.alignItems === "end" ? "flex-end" : pageLayout.alignItems,
               }}
+              onDragOver={(event) => {
+                if (event.dataTransfer.types.includes("application/x-redro-element") || Array.from(event.dataTransfer.types).includes("Files")) {
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = "copy";
+                }
+              }}
+              onDrop={handleCanvasDrop}
               onPointerDown={(event) => {
                 if (event.target === event.currentTarget) useEditorStore.getState().selectNode(null);
               }}
