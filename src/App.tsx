@@ -63,6 +63,7 @@ function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node:
   const selectNode = useEditorStore((state) => state.selectNode);
   const updateNodeText = useEditorStore((state) => state.updateNodeText);
   const moveNodes = useEditorStore((state) => state.moveNodes);
+  const moveSelectedIntoContainer = useEditorStore((state) => state.moveSelectedIntoContainer);
   const resizeNode = useEditorStore((state) => state.resizeNode);
   const commitHistory = useEditorStore((state) => state.commitHistory);
   const selected = selectedNodeIds.includes(node.id);
@@ -205,6 +206,22 @@ function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node:
         alignItems: node.type === "container" ? (node.layout.alignItems === "start" ? "flex-start" : node.layout.alignItems === "end" ? "flex-end" : node.layout.alignItems ?? "flex-start") : undefined,
         transform: `rotate(${node.layout.rotation}deg)`,
       }}
+      onDragOver={(event) => {
+        if (node.type === "container" && Array.from(event.dataTransfer.types).includes("application/x-redro-node")) {
+          event.preventDefault();
+          event.stopPropagation();
+          event.dataTransfer.dropEffect = "move";
+        }
+      }}
+      onDrop={(event) => {
+        if (node.type !== "container") return;
+        const sourceId = event.dataTransfer.getData("application/x-redro-node");
+        if (!sourceId || sourceId === node.id) return;
+        event.preventDefault();
+        event.stopPropagation();
+        useEditorStore.getState().selectNode(sourceId);
+        moveSelectedIntoContainer(node.id);
+      }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -261,7 +278,7 @@ function LayerTreeItem({ node, depth = 0 }: { node: DocumentNode; depth?: number
     <div className="layer-tree-item">
       <div className={selected ? "layer-row selected" : "layer-row"} style={{ paddingLeft: 4 + depth * 14 }}>
         <button className="layer-expand" type="button" aria-label={expanded ? "Collapse children" : "Expand children"} disabled={!hasChildren} onClick={() => setExpanded((value) => !value)}>{hasChildren ? (expanded ? "▾" : "▸") : "·"}</button>
-        <button className="layer-select" type="button" onClick={(event) => selectNode(node.id, event.shiftKey)}>
+        <button className="layer-select" type="button" draggable onDragStart={(event) => { event.dataTransfer.setData("application/x-redro-node", node.id); event.dataTransfer.effectAllowed = "move"; }} onClick={(event) => selectNode(node.id, event.shiftKey)}>
           <span>{node.type === "text" ? "T" : node.type === "container" ? "▣" : node.type === "image" ? "▧" : "◇"}</span>
           <span className="layer-name">{getNodeLabel(node)}</span>
         </button>
