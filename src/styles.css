@@ -659,3 +659,8 @@ button { cursor: pointer; }
 .preview-controls button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 5px; color: #a4a4af; background: transparent; font-size: 10px; cursor: pointer; }
 .preview-controls button.active { color: #fff; background: #3a2026; box-shadow: inset 0 0 0 1px #803943; }
 @media (max-width: 900px) { .preview-controls { order: 3; } .preview-controls button { min-height: 34px; } }
+
+.tool-button[draggable="true"] { cursor: grab; }
+.tool-button[draggable="true"]:active { cursor: grabbing; }
+.website-canvas { position: relative; }
+.website-canvas:focus-visible { outline: 2px solid #ef3340; outline-offset: 3px; }
