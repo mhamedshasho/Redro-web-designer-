@@ -44,7 +44,8 @@ The output must be a real website made of HTML, CSS, JavaScript, and assets—no
 
 ### Planned after the foundation
 
-- Visual interaction/logic editor\n- Animation authoring for native canvas nodes (the current Animation Studio supports imported HTML projects)
+- Visual interaction/logic editor
+- Animation authoring for native canvas nodes (the current Animation Studio supports imported HTML projects)
 - Forms and validation flows
 - Reusable components and design presets
 - Data collections and integrations
@@ -88,7 +89,9 @@ Dependency versions must be selected and pinned during scaffold creation. Avoid 
 | Editor Store | Selection, viewport, tools, history, transient UI state |
 | Canvas Renderer | Render document nodes in the editor |
 | Interaction Controller | Pointer, keyboard, drag, resize, rotate, selection |
-| Inspector | Context-sensitive property editing |\n| Project Code Studio | Imported HTML/CSS/JS source editing, visual inspection, preview, and downloads |\n| Animation Studio | CSS animation presets, live preview, generated code, and reusable snippets for imported websites |
+| Inspector | Context-sensitive property editing |
+| Project Code Studio | Imported HTML/CSS/JS source editing, visual inspection, preview, and downloads |
+| Animation Studio | CSS animation presets, live preview, generated code, and reusable snippets for imported websites |
 | Layer Manager | Ordering, visibility, locking, grouping |
 | Responsive Engine | Breakpoint-aware layout and preview |
 | Asset Manager | Image ingestion, metadata, references |
