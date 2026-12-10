@@ -284,6 +284,7 @@ export default function App() {
   const duplicatePage = useEditorStore((state) => state.duplicatePage);
   const deletePage = useEditorStore((state) => state.deletePage);
   const [showGuide, setShowGuide] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const isReady = useEditorStore((state) => state.isReady);
   const storageError = useEditorStore((state) => state.storageError);
   const initialize = useEditorStore((state) => state.initialize);
@@ -487,7 +488,12 @@ export default function App() {
 
         <section className="editor-area">
           <div className="editor-toolbar">
-            <div className="page-label"><span className="page-dot" /> {activePage.name} <span className="muted">/</span> Desktop</div>
+            <div className="page-label"><span className="page-dot" /> {activePage.name} <span className="muted">/</span> {previewMode[0].toUpperCase() + previewMode.slice(1)}</div>
+            <div className="preview-controls" role="group" aria-label="Responsive preview">
+              <button type="button" className={previewMode === "desktop" ? "active" : ""} aria-pressed={previewMode === "desktop"} onClick={() => setPreviewMode("desktop")}>Desktop</button>
+              <button type="button" className={previewMode === "tablet" ? "active" : ""} aria-pressed={previewMode === "tablet"} onClick={() => setPreviewMode("tablet")}>Tablet</button>
+              <button type="button" className={previewMode === "mobile" ? "active" : ""} aria-pressed={previewMode === "mobile"} onClick={() => setPreviewMode("mobile")}>Mobile</button>
+            </div>
             <div className="history-controls">
               <button type="button" onClick={undo} aria-label="Undo">Undo</button>
               <button type="button" onClick={redo} aria-label="Redo">Redo</button>
@@ -537,6 +543,8 @@ export default function App() {
             <div
               className="website-canvas"
               style={{
+                width: previewMode === "desktop" ? 900 : previewMode === "tablet" ? 768 : 390,
+                minHeight: previewMode === "desktop" ? 620 : previewMode === "tablet" ? 1024 : 844,
                 transform: `scale(${zoom})`,
                 display: pageLayout.mode === "free" ? "block" : pageLayout.mode === "flex" ? "flex" : "grid",
                 flexDirection: pageLayout.mode === "flex" ? pageLayout.direction : undefined,
