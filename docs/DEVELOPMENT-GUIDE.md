@@ -11,11 +11,17 @@ Recommended boundaries:
 - Browser persistence: `src/storage/`
 - Rendering and export: `src/export/`
 - Standalone interface features: `src/components/`
+- Canvas node behavior: `src/components/CanvasNode.tsx`
+- Recursive layers: `src/components/LayerTreeItem.tsx`
+- Imported website source editing: `src/components/CodeEditor.tsx`
+- Imported website preview generation: `src/components/project-preview.ts`
+- Shared imported project types: `src/components/project-types.ts`
+- Shared document node helpers: `src/model/node-utils.ts`
 - Global and feature styles: `src/styles.css` until styles are split into component stylesheets
 - Tests: next to the module or in its existing test file
 - Product and developer documentation: `docs/`
 
-The main App component currently coordinates many editor workflows. Refactor it gradually: extract one stable feature at a time, preserve existing props and store contracts, and add tests before changing shared behavior.
+The main App component still coordinates page-level workflows, inspector controls, file import/export, and the main workspace shell. Canvas node interactions, recursive layer rows, imported project preview generation, and the imported-project code editor are now separate modules. Continue extracting one stable feature at a time, preserve existing props and store contracts, and add tests before changing shared behavior.
 
 ## 2. Repair workflow
 
@@ -71,12 +77,16 @@ src/
   components/
     editor/
       EditorToolbar.tsx
+      CanvasNode.tsx
+      LayerTreeItem.tsx
       CanvasWorkspace.tsx
       InspectorPanel.tsx
       LayersPanel.tsx
     code/
       ProjectCodeStudio.tsx
       CodeBlock.tsx
+      project-preview.ts
+      project-types.ts
     animation/
       AnimationStudio.tsx
       animation-presets.ts
