@@ -3,8 +3,7 @@ import AnimationStudio from "./AnimationStudio";
 import { buildPreview } from "./project-preview";
 import CodeEditor from "./CodeEditor";
 
-export type ProjectFile = { path: string; content: string; kind: "html" | "css" | "js" | "asset" };
-type SelectedElement = { id: string; tag: string; text: string; color: string; background: string; fontSize: string; width: string; height: string };
+import type { ProjectFile, SelectedElement } from "./project-types";
 
 
 export default function ProjectCodeStudio({ initialFiles, onClose }: { initialFiles: ProjectFile[]; onClose: () => void }) {
