@@ -16,7 +16,7 @@ The editor is not an operating system, a cloud IDE, or an AI coding service. Its
 6. The export engine converts the project into standalone HTML using the supported styles and assets.
 7. The separate Project Workspace loads an imported HTML/CSS/JS project into a sandboxed preview and allows edits to its source files.
 
-The visual editor and the imported-project workspace are separate workflows. Changes in the imported-project workspace do not silently replace the Redro design project in the background.
+The visual editor and the imported-project workspace are separate workflows. Startup/autosave and keyboard shortcuts live in dedicated hooks, while project validation and node lookup live in model utilities. Changes in the imported-project workspace do not silently replace the Redro design project in the background.
 
 ## 3. Repository map
 
@@ -37,6 +37,9 @@ The visual editor and the imported-project workspace are separate workflows. Cha
 | `src/components/LayerTreeItem.tsx` | Recursive layer tree row and layer actions |
 | `src/components/InspectorPanel.tsx` | Page layout, selected element properties, image assets, and layer panel |
 | `src/model/node-utils.ts` | Shared shape and node label utilities |
+| `src/model/project-utils.ts` | Project validation and recursive node lookup helpers |
+| `src/app/useProjectPersistence.ts` | Startup initialization and debounced local autosave |
+| `src/app/useEditorKeyboardShortcuts.ts` | Undo, redo, duplicate, delete, and selection keyboard shortcuts |
 | `src/components/AnimationStudio.tsx` | Animation presets, live preview, generated CSS, and reusable snippets |
 | `src/ErrorBoundary.tsx` | React rendering failure recovery |
 | `src/model/document.test.ts` | Document model tests |
