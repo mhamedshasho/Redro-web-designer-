@@ -18,11 +18,14 @@ Recommended boundaries:
 - Imported website preview generation: `src/components/project-preview.ts`
 - Shared imported project types: `src/components/project-types.ts`
 - Shared document node helpers: `src/model/node-utils.ts`
+- Project validation and node lookup: `src/model/project-utils.ts`
+- Startup and autosave lifecycle: `src/app/useProjectPersistence.ts`
+- Keyboard commands: `src/app/useEditorKeyboardShortcuts.ts`
 - Global and feature styles: `src/styles.css` until styles are split into component stylesheets
 - Tests: next to the module or in its existing test file
 - Product and developer documentation: `docs/`
 
-The main App component still coordinates page-level workflows, inspector controls, file import/export, and the main workspace shell. Canvas node interactions, recursive layer rows, imported project preview generation, and the imported-project code editor are now separate modules. Continue extracting one stable feature at a time, preserve existing props and store contracts, and add tests before changing shared behavior.
+The main App component still coordinates page-level workflows, inspector controls, file import/export, and the main workspace shell. Canvas node interactions, recursive layer rows, inspector controls, imported project preview generation, the imported-project code editor, startup/autosave, and keyboard shortcuts are now separate modules. Continue extracting one stable feature at a time, preserve existing props and store contracts, and add tests before changing shared behavior.
 
 ## 2. Repair workflow
 
