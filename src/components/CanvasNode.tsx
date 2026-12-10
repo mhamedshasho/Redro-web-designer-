@@ -3,7 +3,7 @@ import { useEditorStore } from "../store/editor-store";
 import type { DocumentNode } from "../model/document";
 import { getNodeLabel, shapeClipPaths } from "../model/node-utils";
 
-function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node: DocumentNode; zoom: number; layoutMode: "free" | "flex" | "grid" | "flow"; inheritedLocked?: boolean }) {
+export default function CanvasNode({ node, zoom, layoutMode, inheritedLocked = false }: { node: DocumentNode; zoom: number; layoutMode: "free" | "flex" | "grid" | "flow"; inheritedLocked?: boolean }) {
   const selectedNodeIds = useEditorStore((state) => state.selectedNodeIds);
   const selectNode = useEditorStore((state) => state.selectNode);
   const updateNodeText = useEditorStore((state) => state.updateNodeText);
