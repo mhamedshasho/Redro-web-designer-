@@ -1,4 +1,4 @@
-import type { ProjectFile } from "./ProjectCodeStudio";
+import type { ProjectFile } from "./project-types";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
