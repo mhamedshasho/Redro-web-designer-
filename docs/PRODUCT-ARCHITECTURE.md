@@ -4,7 +4,7 @@
 **Product:** Redro Web Designer  
 **Owner:** Redro  
 **Initial browser targets:** Chrome and Firefox  
-**Editor platform:** Desktop only; phone-sized editor layouts are out of scope
+**Editor platform:** Desktop-first, with an adaptive phone-sized workspace; some advanced property controls remain desktop-oriented
 
 ## 1. Product definition
 
@@ -36,7 +36,7 @@ The output must be a real website made of HTML, CSS, JavaScript, and assets—no
 - Text, image, shape, button, container, and section elements
 - Inspector that changes according to the selected element
 - Typography, fill, border, radius, opacity, shadow, spacing, alignment, and sizing controls
-- Desktop editor workspace; generated websites may use responsive layouts for visitor devices
+- Adaptive editor workspace for desktop and narrow screens; advanced property editing remains more comfortable on desktop
 - Undo/redo and autosave
 - Export of a working static website
 - Optional PWA packaging for exported sites
@@ -44,7 +44,7 @@ The output must be a real website made of HTML, CSS, JavaScript, and assets—no
 
 ### Planned after the foundation
 
-- Visual interaction/logic editor
+- Visual interaction/logic editor\n- Animation authoring for native canvas nodes (the current Animation Studio supports imported HTML projects)
 - Forms and validation flows
 - Reusable components and design presets
 - Data collections and integrations
@@ -88,7 +88,7 @@ Dependency versions must be selected and pinned during scaffold creation. Avoid 
 | Editor Store | Selection, viewport, tools, history, transient UI state |
 | Canvas Renderer | Render document nodes in the editor |
 | Interaction Controller | Pointer, keyboard, drag, resize, rotate, selection |
-| Inspector | Context-sensitive property editing |
+| Inspector | Context-sensitive property editing |\n| Project Code Studio | Imported HTML/CSS/JS source editing, visual inspection, preview, and downloads |\n| Animation Studio | CSS animation presets, live preview, generated code, and reusable snippets for imported websites |
 | Layer Manager | Ordering, visibility, locking, grouping |
 | Responsive Engine | Breakpoint-aware layout and preview |
 | Asset Manager | Image ingestion, metadata, references |
