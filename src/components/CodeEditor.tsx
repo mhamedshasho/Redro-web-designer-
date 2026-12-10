@@ -1,4 +1,5 @@
 import { useMemo, useRef, type KeyboardEvent } from "react";
+import "./code-editor.css";
 
 type CodeEditorProps = {
   path: string;
