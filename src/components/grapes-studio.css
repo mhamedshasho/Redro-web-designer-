@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+.grapes-app{height:100vh;min-height:620px;display:flex;flex-direction:column;background:#101014;color:#f4f4f5;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.grapes-topbar{min-height:68px;display:flex;align-items:center;gap:18px;padding:0 20px;background:#19191f;border-bottom:1px solid #30303b}
+.grapes-brand{display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.grapes-brand span{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#ef3340;font-size:17px}
+.grapes-brand b{color:#a7a7b2;font-weight:600}
+.grapes-project-name{width:min(260px,22vw);margin:auto;padding:9px 12px;border:1px solid #393943;border-radius:7px;background:#111116;color:#fff;text-align:center;font:600 12px Inter}
+.grapes-actions{display:flex;align-items:center;gap:7px}
+.grapes-actions button,.grapes-history button{padding:9px 12px;border:1px solid #3a3a45;border-radius:7px;background:#25252e;color:#e8e8ed;font:600 10px Inter;cursor:pointer}
+.grapes-actions button:hover,.grapes-history button:hover{border-color:#ef3340}
+.grapes-actions button.primary{border-color:#ef3340;background:#ef3340;color:#fff}
+.grapes-save{margin-right:8px;color:#f0b7bc;font-size:10px;white-space:nowrap}
+.grapes-save.saved{color:#83c99d}
+.grapes-workspace{display:grid;grid-template-columns:245px minmax(0,1fr) 285px;flex:1;min-height:0}
+.grapes-left,.grapes-right{min-width:0;overflow:auto;background:#19191f}
+.grapes-left{border-right:1px solid #30303b}.grapes-right{border-left:1px solid #30303b}
+.grapes-side-title{padding:16px 14px 10px;color:#9999a5;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.grapes-panel-content{padding:0 10px 12px}
+.grapes-panel-content .gjs-block{width:calc(50% - 8px);min-height:65px;margin:4px;border:1px solid #3a3a45;border-radius:8px;background:#23232c;color:#e8e8ed;box-shadow:none}
+.grapes-panel-content .gjs-block:hover{border-color:#ef3340;box-shadow:0 0 0 1px #ef334044}
+.grapes-panel-content .gjs-block-label{font-size:10px}
+.grapes-panel-content.layers .gjs-layer{background:#202028;color:#d7d7df;border-bottom:1px solid #30303b}
+.grapes-panel-content.layers .gjs-layer:hover{background:#2b2228}
+.grapes-canvas-area{display:flex;flex-direction:column;min-width:0;min-height:0;background:#111116}
+.grapes-toolbar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border-bottom:1px solid #30303b;background:#19191f;color:#9696a3;font-size:10px}
+.grapes-device-switch{display:flex;gap:4px;padding:3px;border:1px solid #353540;border-radius:7px;background:#111116}
+.grapes-device-switch button{padding:6px 10px;border:0;border-radius:5px;background:transparent;color:#aaaab4;font:600 10px Inter;cursor:pointer}
+.grapes-device-switch button.active{background:#43242b;color:#fff}
+.grapes-history{display:flex;gap:5px}
+.grapes-history button{padding:6px 9px}
+.grapes-editor-host{flex:1;min-height:0;overflow:hidden}
+.grapes-editor-host .gjs-editor{height:100%;background:#111116}
+.grapes-editor-host .gjs-cv-canvas{top:0;width:100%;height:100%;background:#111116}
+.grapes-editor-host .gjs-frame-wrapper{padding:24px 0}
+.grapes-editor-host .gjs-cv-canvas__frames{background-image:radial-gradient(#34343d .7px,transparent .7px);background-size:18px 18px}
+.grapes-editor-host .gjs-one-bg{background:#19191f}
+.grapes-editor-host .gjs-two-color{color:#e5e5eb}
+.grapes-editor-host .gjs-three-bg{background:#282832}
+.grapes-editor-host .gjs-four-color,.grapes-editor-host .gjs-four-color-h:hover{color:#ff6872}
+.grapes-editor-host .gjs-field,.grapes-editor-host input,.grapes-editor-host select{background:#111116;color:#eee;border-color:#3a3a45}
+.grapes-right .gjs-sm-sector{border-color:#34343e}
+.grapes-right .gjs-sm-sector-title{background:#22222a;color:#e5e5eb}
+.grapes-right .gjs-sm-property{color:#c8c8d0}
+.grapes-right .gjs-sm-label{color:#a6a6b2}
+.grapes-right .gjs-field{border-radius:5px}
+.grapes-right .gjs-sm-unit{color:#aaa}
+.grapes-app button:focus-visible,.grapes-app input:focus-visible{outline:2px solid #ff6872;outline-offset:2px}
+@media(max-width:1050px){.grapes-workspace{grid-template-columns:190px minmax(0,1fr) 230px}.grapes-topbar{gap:9px;padding:0 10px}.grapes-actions{gap:4px}.grapes-actions button{padding:8px}.grapes-save{display:none}}
+@media(max-width:760px){.grapes-app{height:100dvh;min-height:0}.grapes-topbar{flex-wrap:wrap;padding:9px;gap:8px}.grapes-brand{flex:1}.grapes-project-name{order:3;width:100%;margin:0}.grapes-actions{flex-wrap:wrap}.grapes-actions button{font-size:9px;padding:7px}.grapes-workspace{grid-template-columns: minmax(0,1fr);grid-template-rows: minmax(0,1fr) auto}.grapes-left{display:none}.grapes-right{max-height:180px;border-left:0;border-top:1px solid #30303b}.grapes-right .grapes-side-title{padding:8px 12px}.grapes-panel-content{padding:0 8px 8px}.grapes-toolbar{padding:0 8px}.grapes-editor-host .gjs-frame-wrapper{padding:10px 0}}
