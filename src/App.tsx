@@ -8,6 +8,7 @@ import ProjectCodeStudio from "./components/ProjectCodeStudio";
 import type { ProjectFile } from "./components/project-types";
 import CanvasNode from "./components/CanvasNode";
 import InspectorPanel from "./components/InspectorPanel";
+import GrapesStudio from "./components/GrapesStudio";
 
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
   const duplicatePage = useEditorStore((state) => state.duplicatePage);
   const deletePage = useEditorStore((state) => state.deletePage);
   const [showGuide, setShowGuide] = useState(false);
+  const [useProfessionalStudio, setUseProfessionalStudio] = useState(true);
   const [previewMode, setPreviewMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const isReady = useEditorStore((state) => state.isReady);
   const storageError = useEditorStore((state) => state.storageError);
@@ -102,6 +104,8 @@ export default function App() {
     return <div className="startup-screen">REDRO <span>WEB DESIGNER</span><p>Opening your workspace…</p></div>;
   }
 
+  if (useProfessionalStudio) return <GrapesStudio onOpenLegacy={() => setUseProfessionalStudio(false)} />;
+
   return (
     <main className="app-shell">
       <div className="desktop-warning">
@@ -170,6 +174,7 @@ export default function App() {
         <div className="project-name">{project.name}</div>
         <div className="topbar-actions">
           <span className={storageError ? "save-state save-error" : "save-state"}><i /> {storageError ? "Storage issue" : "Saved on this device"}</span>
+          <button className="button" type="button" onClick={() => setUseProfessionalStudio(true)}>Professional Builder</button>
           <button className="button" type="button" onClick={() => setShowGuide((value) => !value)}>Help / Guide</button>
           <button className="button" type="button" onClick={() => htmlProjectInputRef.current?.click()}>Open HTML project</button>
           <button className="button" type="button" onClick={() => projectInputRef.current?.click()}>Open Redro project</button>
