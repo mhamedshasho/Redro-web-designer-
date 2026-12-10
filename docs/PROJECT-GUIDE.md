@@ -35,6 +35,7 @@ The visual editor and the imported-project workspace are separate workflows. Cha
 | `src/components/project-types.ts` | Shared types for imported project files and selected elements |
 | `src/components/CanvasNode.tsx` | Canvas node rendering and pointer interactions |
 | `src/components/LayerTreeItem.tsx` | Recursive layer tree row and layer actions |
+| `src/components/InspectorPanel.tsx` | Page layout, selected element properties, image assets, and layer panel |
 | `src/model/node-utils.ts` | Shared shape and node label utilities |
 | `src/components/AnimationStudio.tsx` | Animation presets, live preview, generated CSS, and reusable snippets |
 | `src/ErrorBoundary.tsx` | React rendering failure recovery |
