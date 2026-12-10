@@ -3,7 +3,8 @@ import { useEditorStore } from "./store/editor-store";
 import { saveProject } from "./storage/project-storage";
 import type { DocumentNode, WebsiteProject } from "./model/document";
 import { exportWebsiteHtml } from "./export/site-export";
-import ProjectCodeStudio, { type ProjectFile } from "./components/ProjectCodeStudio";
+import ProjectCodeStudio from "./components/ProjectCodeStudio";
+import type { ProjectFile } from "./components/project-types";
 import CanvasNode from "./components/CanvasNode";
 import LayerTreeItem from "./components/LayerTreeItem";
 
