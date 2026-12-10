@@ -1,0 +1,11 @@
+.redro-code-editor { display:flex; flex:1; min-height:0; flex-direction:column; background:#101014; }
+.redro-code-editor-toolbar { display:flex; min-height:38px; align-items:center; justify-content:space-between; gap:10px; padding:5px 12px; border-bottom:1px solid #30303b; color:#bdbdc8; font:11px ui-monospace,SFMono-Regular,Consolas,monospace; }
+.redro-code-editor-toolbar>span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.redro-code-editor-toolbar>div { display:flex; align-items:center; gap:10px; color:#898995; font:10px system-ui,sans-serif; }
+.redro-code-language { border:1px solid #583039; border-radius:4px; padding:3px 6px; color:#f08b95; background:#291b20; font-weight:800; }
+.redro-code-editor-surface { display:flex; flex:1; min-height:0; overflow:hidden; }
+.redro-code-gutter { display:flex; width:48px; flex:none; flex-direction:column; overflow:hidden; padding:12px 9px 24px 0; border-right:1px solid #282831; color:#666674; background:#131319; text-align:right; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; user-select:none; }
+.redro-code-gutter span { min-height:1.65em; }
+.redro-code-editor-surface .project-code-editor { display:block; flex:1; height:100%; padding:12px 16px 24px; overflow:auto; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; }
+.redro-code-editor-footer { min-height:26px; padding:6px 12px; border-top:1px solid #292932; color:#777783; background:#141419; font-size:9px; }
+@media(max-width:560px) { .redro-code-gutter { width:34px; font-size:10px; } .redro-code-editor-surface .project-code-editor { padding:10px; font-size:11px; } .redro-code-editor-toolbar { align-items:flex-start; flex-direction:column; } }
