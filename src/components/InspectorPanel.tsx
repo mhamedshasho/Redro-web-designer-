@@ -10,7 +10,7 @@ type InspectorPanelProps = {
   nodes: DocumentNode[];
   imageAssets: DocumentNode[];
   onGroupSelected: () => void;
-  onUnonGroupSelected: () => void;
+  onUngroupSelected: () => void;
   onMoveSelectedIntoContainer: (id: string) => void;
   onUpdatePageLayout: (patch: Partial<PageLayout>) => void;
   onUpdateNodeLayout: (id: string, patch: Partial<NodeLayout>) => void;
@@ -28,7 +28,7 @@ export default function InspectorPanel({
   nodes,
   imageAssets,
   onGroupSelected,
-  onUnonGroupSelected,
+  onUngroupSelected,
   onMoveSelectedIntoContainer,
   onUpdatePageLayout,
   onUpdateNodeLayout,
@@ -43,7 +43,7 @@ export default function InspectorPanel({
             <div className="layers-heading">Arrange elements <span>{selectedNodeIds.length} selected</span></div>
             <div className="inspector-actions">
               <button type="button" disabled={selectedNodeIds.length < 2} onClick={onGroupSelected}>Group</button>
-              <button type="button" disabled={selectedNode?.type !== "container"} onClick={unonGroupSelected}>Ungroup</button>
+              <button type="button" disabled={selectedNode?.type !== "container"} onClick={onUngroupSelected}>Ungroup</button>
               <button type="button" disabled={!selectedTargetContainer || selectedNodeIds.length < 2 || pageLayout.mode !== "free"} onClick={() => selectedTargetContainer && onMoveSelectedIntoContainer(selectedTargetContainer.id)}>Move into selected container</button>
               <small className="muted">Select source layers and a target container with Shift. Reparenting currently requires Free page positioning.</small>
             </div>
