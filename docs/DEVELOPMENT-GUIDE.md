@@ -13,6 +13,7 @@ Recommended boundaries:
 - Standalone interface features: `src/components/`
 - Canvas node behavior: `src/components/CanvasNode.tsx`
 - Recursive layers: `src/components/LayerTreeItem.tsx`
+- Inspector and property controls: `src/components/InspectorPanel.tsx`
 - Imported website source editing: `src/components/CodeEditor.tsx`
 - Imported website preview generation: `src/components/project-preview.ts`
 - Shared imported project types: `src/components/project-types.ts`
